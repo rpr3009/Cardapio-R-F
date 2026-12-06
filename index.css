@@ -1,0 +1,78 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Great+Vibes&family=Manrope:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root{
+  --marfim: #FFFEF9;
+  --serenity: #6B8BC7;
+  --serenity-soft: #E8EEFA;
+  --dourado: #B68D3F;
+  --dourado-dark: #8A6A2E;
+  --marinho: #0A192F;
+  --marinho-80: #13294B;
+  --text: #111827;
+  --text-strong: #020617;
+  --muted: #1E293B;
+  --muted-2: #334155;
+  --paper: #FFFEF9;
+  --line: rgba(11,25,47,0.14);
+  --line-strong: rgba(11,25,47,0.22);
+}
+
+*{ scroll-behavior: smooth; }
+html,body{ background: var(--marfim); color: var(--text); }
+
+.script{ font-family: 'Great Vibes', cursive; }
+.serif{ font-family: 'Cormorant Garamond', serif; }
+.sans{ font-family: 'Manrope', sans-serif; }
+
+/* floral watercolor - kept subtle to not hurt contrast */
+.floral-corner{
+  position:absolute;
+  pointer-events:none;
+  opacity:0.35;
+  filter: blur(0.2px);
+}
+.floral-tl{
+  width:420px; height:420px;
+  background:
+    radial-gradient(180px 160px at 20% 20%, rgba(107,139,199,0.22), transparent 70%),
+    radial-gradient(220px 180px at 40% 10%, rgba(182,141,63,0.14), transparent 70%),
+    radial-gradient(160px 140px at 10% 50%, rgba(107,139,199,0.16), transparent 70%);
+}
+.floral-br{
+  width:520px; height:520px;
+  background:
+    radial-gradient(200px 180px at 80% 80%, rgba(107,139,199,0.18), transparent 70%),
+    radial-gradient(240px 200px at 60% 90%, rgba(182,141,63,0.16), transparent 70%),
+    radial-gradient(180px 160px at 90% 40%, rgba(107,139,199,0.14), transparent 70%);
+}
+
+@keyframes fadeUp{
+  from{ opacity:0; transform: translateY(18px); }
+  to{ opacity:1; transform: translateY(0); }
+}
+.reveal{
+  opacity:0;
+  transform: translateY(18px);
+  transition: opacity .7s ease, transform .7s ease;
+}
+.reveal.in{
+  opacity:1;
+  transform: translateY(0);
+}
+
+/* High contrast helpers */
+.readable{
+  color: #111827;
+  font-weight: 500;
+  line-height: 1.85;
+  letter-spacing: 0.01em;
+}
+.readable-strong{
+  color: #0A192F;
+  font-weight: 600;
+  line-height: 1.7;
+}
